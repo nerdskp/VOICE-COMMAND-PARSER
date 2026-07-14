@@ -1,0 +1,31 @@
+# Simple Makefile to compile parser.c with C++ linker
+
+CC = clang
+CXX = clang++
+CFLAGS = -std=c11 -O2 -Wall
+CXXFLAGS = -std=c++17 -O2
+
+# Include and library paths
+INCLUDES = -I./include -I./ggml/include -I.
+LIBS = -L./build/src -L./build/ggml/src -lwhisper -lggml -lm
+FRAMEWORKS = -framework CoreAudio -framework CoreFoundation
+
+# Output
+OUTPUT = voice_assistant
+OBJ = parser.o
+
+all: $(OUTPUT)
+
+$(OUTPUT): $(OBJ)
+	@echo "🔗 Linking voice assistant..."
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(OUTPUT) $(LIBS) $(FRAMEWORKS)
+	@echo "✅ Build successful!"
+
+$(OBJ): parser.c
+	@echo "📝 Compiling parser.c..."
+	$(CC) $(CFLAGS) $(INCLUDES) -c parser.c -o $(OBJ)
+
+clean:
+	rm -f $(OBJ) $(OUTPUT)
+
+.PHONY: all clean
